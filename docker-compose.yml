@@ -1,0 +1,20 @@
+version: "3.9"
+
+services:
+
+  api:
+    build: .
+    container_name: sectoral_risk_api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./models:/app/models      # Models persistants (pas rebuilder a chaque changement)
+    environment:
+      - APP_ENV=production
+      - LOG_LEVEL=INFO
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
